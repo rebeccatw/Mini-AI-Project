@@ -1,0 +1,94 @@
+{
+  "source": "https://www.experimental-history.com/p/the-decline-of-deviance",
+  "moves": [
+    {
+      "id": "leave-home-energy",
+      "section": "3. PEOPLE ARE STAYING PUT",
+      "became_uniform": "Americans, especially young people, became less likely to move away and more likely to stay close to home.",
+      "strategy": "Make the coffee tagline feel like it leaves the familiar zip code and wakes up somewhere stranger.",
+      "quote": "Americans have been getting less and less likely to move since the mid-1980s:",
+      "paragraphs": [
+        "P21",
+        "P22"
+      ]
+    },
+    {
+      "id": "break-the-franchise-loop",
+      "section": "4. CULTURE IS STAGNATING",
+      "became_uniform": "Popular culture became dominated by familiar franchises, old superheroes, old shows, and repeated music.",
+      "strategy": "Position the coffee as an original jolt, not another sequel to yesterday’s taste.",
+      "quote": "all popular forms of art had become “oligopolies”",
+      "paragraphs": [
+        "P26",
+        "P27"
+      ]
+    },
+    {
+      "id": "reject-content-factory",
+      "section": "5. THE INTERNET AIN’T INTERESTING ANYMORE",
+      "became_uniform": "Websites, profiles, influencer voices, and thumbnails converged into the same slick, factory-made look and sound.",
+      "strategy": "Write the tagline so it refuses the content-factory voice and feels handmade, odd, and unmistakable.",
+      "quote": "Every site has converged on the same look",
+      "paragraphs": [
+        "P35",
+        "P36",
+        "P39"
+      ]
+    },
+    {
+      "id": "add-texture-back",
+      "section": "6. THERE’S LESS TEXTURE IN ARCHITECTURE",
+      "became_uniform": "Cafes, apartments, AirBnBs, and offices became increasingly same-y and stripped of interesting texture.",
+      "strategy": "Give the coffee tagline texture, ornament, and grit instead of the same bourgeois boho smoothness.",
+      "quote": "every cafe in the world now has the same bourgeois boho style",
+      "paragraphs": [
+        "P42",
+        "P45"
+      ]
+    },
+    {
+      "id": "unbland-the-brand",
+      "section": "7. BRANDS? MORE LIKE...BLANDS. HEH YEAH, GOT ‘EM",
+      "became_uniform": "Brands converged on similar sans serif logos, similar social voices, and neutral black, gray, silver, and white palettes.",
+      "strategy": "Make the tagline sound like a brand with color, image, and nerve, not another bland sans serif account.",
+      "quote": "they increasingly sound alike",
+      "paragraphs": [
+        "P47",
+        "P48",
+        "P49"
+      ]
+    },
+    {
+      "id": "risk-the-reputation",
+      "section": "WE CARE MORE ABOUT BEING ALIVE",
+      "became_uniform": "Safer lives made people choose lower-risk paths and protect their reputations more carefully.",
+      "strategy": "Invite the coffee drinker to risk a little reputation before breakfast instead of choosing the bumper-lane option.",
+      "quote": "nudging each decision toward the safer option",
+      "paragraphs": [
+        "P83",
+        "P89"
+      ]
+    },
+    {
+      "id": "drop-the-bull-without-permission",
+      "section": "THE STATUE OF LIMITATIONS",
+      "became_uniform": "Creative acts became harder to imagine without permission, payment, affordability, or institutional approval.",
+      "strategy": "Make the coffee tagline feel self-made and illegally placed, like a bold thing dropped into the street.",
+      "quote": "deposited there without permission or payment",
+      "paragraphs": [
+        "P92",
+        "P96"
+      ]
+    },
+    {
+      "id": "dont-commission-defiance",
+      "section": "THE STATUE OF LIMITATIONS",
+      "became_uniform": "Defiance itself became conventional when a fearless statue was commissioned to promote a financial product.",
+      "strategy": "Do not sell pre-approved fearlessness; make the coffee’s rebellion feel self-reliant, not commissioned.",
+      "quote": "was commissioned by an investment company to promote a new index fund.",
+      "paragraphs": [
+        "P95"
+      ]
+    }
+  ]
+}
