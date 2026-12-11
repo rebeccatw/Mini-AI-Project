@@ -21,7 +21,7 @@ MOVES_PATH = Path(__file__).parent / "data" / "moves.json"
 PROMPT = """Below is the article "The Decline of Deviance" with numbered paragraphs.
 
 Extract 8 "moves". Each is something the article says became more uniform, safe or conventional, flipped into a
-creative strategy a copywriter could apply to a coffee brand tagline. Cover different parts of the article:
+creative strategy a copywriter could apply to a brand or product tagline. Cover different parts of the article:
 - 5 from the numbered trend sections (pick the ones most usable for a brand tagline),
 - 1 from the cause section "WE CARE MORE ABOUT BEING ALIVE" (risk-aversion, reputation),
 - 2 from the conclusion "THE STATUE OF LIMITATIONS" (e.g. the artist who acted without permission).

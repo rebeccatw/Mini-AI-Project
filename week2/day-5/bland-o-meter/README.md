@@ -1,7 +1,7 @@
-# Bland-o-Meter: coffee tagline edition
+# Bland-o-Meter: tagline edition
 
-**Type a tagline idea for a specialty coffee brand. The app tells you how bland it is, then gives you 3 less bland
-ideas, each based on Adam Mastroianni's article
+**Enter a brief and a tagline idea for any brand or product. The app tells you how bland it is, then gives you 3 less
+bland ideas, each based on Adam Mastroianni's article
 [*The Decline of Deviance*](https://www.experimental-history.com/p/the-decline-of-deviance).**
 
 The article argues that culture is converging on the average: films are mostly sequels, cafés look the same, and
@@ -9,7 +9,11 @@ The article argues that culture is converging on the average: films are mostly s
 yardstick for "bland".
 
 ```
-Your tagline idea for a specialty coffee brand:
+Brief for the AI (press Enter for the default):
+[Write a tagline for a specialty coffee brand]
+> Write a tagline for a tea brand
+
+Your tagline idea:
 > Coffee, crafted with care
 
   Blandness  ██████████████████████████░░░░  87/100
@@ -30,7 +34,7 @@ Want 3 less bland ideas, based on 'The Decline of Deviance'? [y/n] > y
 
 ## How it works
 
-1. **The AI default (the yardstick).** The brief *"Write a tagline for a specialty coffee brand"* is sent to
+1. **The AI default (the yardstick).** The entered brief is sent to
    `gpt-5.5` **30 times, each in a fresh conversation**, which is what 30 different people would get. Result: only 10
    different answers, with "Crafted for the Curious Cup" 10 times. The 30 answers are cached in `output/cache/`, so the
    yardstick is the same on every run.
@@ -42,9 +46,10 @@ Want 3 less bland ideas, based on 'The Decline of Deviance'? [y/n] > y
    quote and the paragraph numbers it comes from. **Code checks every quote word for word** against the article,
    at build time and again on every run. The file can be read and edited by hand.
 4. **3 less bland ideas.** For each move, only *that move's own article paragraphs* are sent to the model, which
-   writes 4 coffee taglines (32 candidates in total). The meter scores all of them. The least bland candidate per move
+   writes 4 taglines (32 candidates in total). The meter scores all of them. The least bland candidate per move
    is kept, anything below 5 is dropped as off-brief, and the 3 least bland ideas from **3 different article
    sections** are saved.
+   If your own tagline scores below 5, it is already far outside the AI default and the app stops after saving the score.
 
 ## Why not just prompt ChatGPT?
 
@@ -63,8 +68,8 @@ is that already-built, calibrated instrument:
 | Decision | Answer |
 |---|---|
 | Source | *The Decline of Deviance*, Adam Mastroianni, Experimental History (2025). Public article, saved to `data/` |
-| Content task | Score a coffee tagline's blandness; on request, write 3 less bland, article-grounded alternatives |
-| Audience | Founders and marketers of a specialty coffee brand |
+| Content task | Score a tagline's blandness; on request, write 3 less bland, article-grounded alternatives |
+| Audience | Founders and marketers of a brand or product |
 | Content artifact | `output/<date-time>_less-bland-taglines.md`: 3 sections, each with tagline, score, article section, what became uniform, quote, strategy, how the tagline applies it, and the passage sent to the AI |
 | Output format | Markdown |
 | LLM provider and model | OpenAI `gpt-5.5` (text) + `text-embedding-3-small` (embeddings), one API key |
@@ -87,8 +92,9 @@ Environment variables: `OPENAI_API_KEY` (required), `OPENAI_MODEL` (default `gpt
 ## Run
 
 ```bash
-python app.py                                          # interactive (demo)
-python app.py --tagline "Coffee, crafted with care" --yes   # non-interactive
+python app.py                                          # interactive: brief, then tagline
+python app.py --brief "Write a tagline for a specialty coffee brand" --tagline "Coffee, crafted with care" --yes   # non-interactive
+python app.py --brief "Write a tagline for a tea brand" --tagline "Tea, but stranger" --yes
 ```
 
 One-time preparation (already done, and the results are in the repo):
@@ -111,9 +117,9 @@ A run takes about 35 seconds with the cached yardstick.
 | `meter.py` | AI-default sampling and cache, embeddings, blandness score, quote check |
 | `prompt_builder.py` | grounded prompt: role, audience, task, JSON output format |
 | `llm_client.py` | OpenAI chat + embeddings, retries, JSON format check |
-| `output_writer.py` | writes the date-time-prefixed markdown file |
+| `output_writer.py` | writes the date-time-prefixed markdown file and the score history |
 | `data/` | the article (`the-decline-of-deviance.md`) and `moves.json` |
-| `output/` | generated idea files + `cache/` (the fixed yardstick) |
+| `output/` | generated idea files, `results.jsonl` (briefs/taglines/scores) + `cache/` (the fixed yardstick) |
 
 ## Error handling
 
@@ -130,5 +136,5 @@ A run takes about 35 seconds with the cached yardstick.
 
 - **Limitation:** the score measures distance from the AI default, not quality or brand fit. The cutoffs (0.20 =
   score 0, below 5 = off-brief) were set by hand on one embedding model.
-- **Next improvement:** an LLM judge that checks each idea is still a usable coffee tagline, and a baseline drawn
+- **Next improvement:** an LLM judge that checks each idea still fits the selected brief, and a baseline drawn
   from several models (OpenAI + Claude + Gemini) to measure the "average of all AI".

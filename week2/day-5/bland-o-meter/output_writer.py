@@ -2,9 +2,27 @@
 from __future__ import annotations
 
 from datetime import datetime
+import json
 from pathlib import Path
 
 OUT_DIR = Path(__file__).parent / "output"
+RESULTS_PATH = OUT_DIR / "results.jsonl"
+
+
+def write_result(r: dict) -> Path:
+    """Append one measured brief/tagline/score to the run history."""
+    OUT_DIR.mkdir(exist_ok=True)
+    record = {
+        "timestamp": datetime.now().isoformat(timespec="seconds"),
+        "brief": r["brief"],
+        "tagline": r["tagline"],
+        "score": r["score"],
+        "model": r["model"],
+        "n": r["n"],
+    }
+    with RESULTS_PATH.open("a", encoding="utf-8") as file:
+        file.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return RESULTS_PATH
 
 
 def write_ideas(r: dict) -> Path:
@@ -14,12 +32,14 @@ def write_ideas(r: dict) -> Path:
     t = r["tagline_score"]
 
     L = [
-        "# 3 less bland taglines for a specialty coffee brand",
+        "# 3 less bland taglines",
         "",
         f"*{now:%Y-%m-%d %H:%M} · Bland-o-Meter · {r['model']} · based on "
         f"[The Decline of Deviance]({r['source_url']}) by Adam Mastroianni*",
         "",
         f"**Your idea:** \"{r['tagline']}\": blandness **{t['blandness']}/100**",
+        "",
+        f"**Brief:** {r['brief']}",
         "",
         f"**What AI writes by default** (same brief, {r['n']} fresh conversations): "
         + ", ".join(f"\"{txt}\" ({c}x)" for txt, c in r["groups"][:3]),
